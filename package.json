@@ -1,5 +1,5 @@
 {
-  "name": "mediqueue-client",
+  "name": "suncart-website",
   "version": "0.1.0",
   "private": true,
   "scripts": {
@@ -9,15 +9,30 @@
     "lint": "eslint"
   },
   "dependencies": {
-    "next": "16.4.6",
+    "@better-auth/mongo-adapter": "^1.7.14",
+    "@gravity-ui/icons": "^2.23.1",
+    "@heroui/react": "^3.2.7",
+    "@heroui/styles": "^3.2.7",
+    "@tailwindcss/postcss": "^4.3.5",
+    "animate.css": "^4.1.1",
+    "better-auth": "^1.7.14",
+    "daisyui": "^5.7.50",
+    "mongodb": "^7.8.0",
+    "next": "16.4.3",
+    "postcss": "^8.5.34",
     "react": "19.3.0",
-    "react-dom": "19.3.0"
+    "react-datepicker": "^9.1.0",
+    "react-dom": "19.3.0",
+    "react-hook-form": "^7.92.0",
+    "react-icons": "^5.7.0",
+    "react-toastify": "^11.2.0"
   },
   "devDependencies": {
-    "@tailwindcss/turbopack": "4.3.3",
+    "@tailwindcss/turbopack": "^4",
     "babel-plugin-react-compiler": "1.0.0",
     "eslint": "^9",
-    "eslint-config-next": "16.4.6",
-    "tailwindcss": "4.3.3"
-  }
+    "eslint-config-next": "16.4.3",
+    "tailwindcss": "^4.3.5"
+  },
+  "browserslist": "> 1%"
 }

@@ -1,6 +1,6 @@
 <div align="center">
 
-# 🩺 MediQueue — Tutor Booking System
+#  MediQueue — Tutor Booking System
 
 **A modern platform to discover tutors, book learning sessions, and manage schedules without conflicts.**
 

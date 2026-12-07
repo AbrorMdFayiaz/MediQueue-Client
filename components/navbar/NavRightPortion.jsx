@@ -4,7 +4,7 @@ import { authClient } from "@/app/lib/auth-client";
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
-import React from "react";
+import React, { useEffect } from "react";
 import { FaArrowRight, FaUserAlt } from "react-icons/fa";
 import { FiLogOut } from "react-icons/fi";
 import { toast } from "react-toastify";

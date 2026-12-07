@@ -113,14 +113,29 @@ const page =  () => {
         {/* tutors found */}
         {
           tutorsData.length === 0 ? (
-          <div className='flex flex-col items-center justify-center gap-5 col-span-full' >
-          <p className='text-xl text-gray-500 font-semibold '>
-            No tutors found for the given search criteria.
-            </p>
-            <button onClick={()=>{window.location.reload()}} className='bg-blue-500 text-white px-4 py-2 rounded-md hover:bg-blue-600'>
-              Reset Search
-            </button> 
-            </div>
+<div className="col-span-full w-full max-w-2xl mx-auto my-6 bg-base-100 border border-base-200 rounded-2xl shadow-sm p-8 sm:p-12 flex flex-col items-center justify-center text-center gap-4">
+  <div className="w-16 h-16 rounded-2xl bg-warning/15 text-warning flex items-center justify-center mb-1">
+    <FaSearchMinus className="text-3xl" />
+  </div>
+
+  <h2 className="text-2xl sm:text-3xl font-black">
+    No tutors found
+  </h2>
+
+  <p className="text-gray-500 text-base sm:text-lg max-w-md">
+    No tutors matched your search criteria or date range. Try adjusting your filters or reset the search to see all available tutors.
+  </p>
+
+  <button
+    type="button"
+    onClick={() => window.location.reload()}
+    className="mt-2 inline-flex items-center gap-2 bg-warning hover:bg-warning/90 text-white font-semibold px-6 py-3 rounded-xl shadow-sm transition-all cursor-pointer"
+  >
+    <FaRedo className="text-sm" />
+    Reset Search
+  </button>
+</div>
+
           )
           :
 

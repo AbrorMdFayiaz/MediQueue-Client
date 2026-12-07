@@ -93,7 +93,6 @@ console.log(myTutors, "my tutors in my tutors page ** ");
               <Table.ColumnResizer />
             </Table.Column>
 
-
           </Table.Header>
           <Table.Body>
 {   myTutors.map((tutor) => (

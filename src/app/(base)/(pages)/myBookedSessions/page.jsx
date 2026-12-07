@@ -4,6 +4,7 @@ import React, { useEffect, useState } from 'react'
 import { getMyBookedSessions } from './actionsForMyBookedSessions';
 import { deleteMyBookedSession } from './deleteBookedSession';
 import Link from 'next/link';
+import { FaCalendarCheck, FaSearch } from 'react-icons/fa';
 
 const page =  () => {
 
@@ -33,15 +34,28 @@ const deleteHandler = async (tutorId) => {
   return (
     <div className='container mx-auto py-10 px-5'>
       { myBookedSessions.length === 0 ? 
-      <section className='flex flex-col items-center justify-center gap-5'>
-      <p className='text-xl text-gray-500 font-semibold '>
-        You have not booked any sessions yet.
-        </p>
-        <p>To book a session, go to the "Tutors" page.</p>
-        <Link href="/tutors" className='bg-blue-500 text-white px-4 py-2 rounded-md hover:bg-blue-600'>
-          Tutors
-        </Link>
-      </section>
+<section className="max-w-2xl mx-auto my-8 bg-base-100 border border-base-200 rounded-2xl shadow-sm p-8 sm:p-12 flex flex-col items-center justify-center text-center gap-4">
+  <div className="w-16 h-16 rounded-2xl bg-warning/15 text-warning flex items-center justify-center mb-1">
+    <FaCalendarCheck className="text-3xl" />
+  </div>
+
+  <h2 className="text-2xl sm:text-3xl font-black">
+    No booked sessions yet
+  </h2>
+
+  <p className="text-gray-500 text-base sm:text-lg max-w-md">
+    You have not booked any sessions yet. Browse available tutors to reserve your first digital session token.
+  </p>
+
+  <Link
+    href="/tutors"
+    className="mt-2 inline-flex items-center gap-2 bg-warning hover:bg-warning/90 text-white font-semibold px-6 py-3 rounded-xl shadow-sm transition-all"
+  >
+    <FaSearch className="text-sm" />
+    Browse Tutors
+  </Link>
+</section>
+
       :
       <>
       <h1  className='text-3xl font-black '>My Booked Sessions</h1>

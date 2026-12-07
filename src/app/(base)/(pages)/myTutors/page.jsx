@@ -1,9 +1,10 @@
-import { Button, Chip, Table } from '@heroui/react'
+import { Table } from '@heroui/react'
 import React from 'react'
 import { getMyTutors } from './actionsForMyTutors';
 import Link from 'next/link';
 import { UpdateForm } from './update/UpdateForm';
 import DeleteButton from './delete/DeleteButton';
+import { FaUserGraduate } from 'react-icons/fa';
 
 const page = async () => {
 

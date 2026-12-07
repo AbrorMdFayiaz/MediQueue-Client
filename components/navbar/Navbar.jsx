@@ -1,4 +1,4 @@
-import React from "react";
+import React, { Suspense } from "react";
 import NavLeftPortion from "./NavLeftPortion";
 import NavMiddlePortion from "./NavMiddlePortion";
 import NavRightPortion from "./NavRightPortion";
@@ -27,7 +27,9 @@ const Navbar = () => {
     </div>
     {/* navbar end */}
     <div className="navbar-end pl-6">
-<NavRightPortion></NavRightPortion>
+              <Suspense fallback={null}>
+                <NavRightPortion />
+              </Suspense>
     </div>
   </div>
 {/* navbar collapse */}

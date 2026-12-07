@@ -1,14 +1,12 @@
 "use client";
 import { authClient } from "@/app/lib/auth-client";
 import { Button, Card, Form, Input, Label, TextField } from "@heroui/react";
-import { router } from "better-auth/api";
 import Link from "next/link";
 import React from "react";
 import { useForm } from "react-hook-form";
-import { FaSun } from "react-icons/fa";
 import { createAuthClient } from "better-auth/client";
-import { toast, ToastContainer } from "react-toastify";
-import { useParams, useRouter, useSearchParams } from "next/navigation";
+import { toast } from "react-toastify";
+import {  useRouter, useSearchParams } from "next/navigation";
 
 const SignUpForm = () => {
 

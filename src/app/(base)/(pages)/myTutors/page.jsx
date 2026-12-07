@@ -4,7 +4,7 @@ import { getMyTutors } from './actionsForMyTutors';
 import Link from 'next/link';
 import { UpdateForm } from './update/UpdateForm';
 import DeleteButton from './delete/DeleteButton';
-import { FaUserGraduate } from 'react-icons/fa';
+import { FaPlus, FaUserGraduate } from 'react-icons/fa';
 
 const page = async () => {
 

@@ -3,6 +3,7 @@ import React, { useEffect, useState } from 'react'
 import CardGenerator from '../../../../../components/pages/HomeAvailabletutorsSection/CardGenerator'
 import { searchedTutorsData } from './searchedTutorsAction'
 import { toast } from 'react-toastify'
+import { FaRedo, FaSearchMinus } from 'react-icons/fa'
 
 const page =  () => {
 

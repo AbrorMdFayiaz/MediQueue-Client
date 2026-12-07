@@ -6,6 +6,9 @@ import { UpdateForm } from './update/UpdateForm';
 import DeleteButton from './delete/DeleteButton';
 import { FaPlus, FaUserGraduate } from 'react-icons/fa';
 
+
+export const dynamic = "force-dynamic";
+
 const page = async () => {
 
 

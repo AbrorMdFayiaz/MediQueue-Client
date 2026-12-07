@@ -5,6 +5,8 @@ import { searchedTutorsData } from './searchedTutorsAction'
 import { toast } from 'react-toastify'
 import { FaRedo, FaSearchMinus } from 'react-icons/fa'
 
+
+
 const page =  () => {
 
 
@@ -137,7 +139,8 @@ const page =  () => {
   </button>
 </div>
  
- 
+
+
 
           )
           :

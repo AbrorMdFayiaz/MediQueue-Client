@@ -4,6 +4,9 @@ import TopTutorsSection from '../../../components/pages/HomeAvailabletutorsSecti
 import HowWorks from '../../../components/pages/howWorks/HowWorks'
 import StudentsShowingUp from '../../../components/pages/showingUp/StudentsShowingUp'
 
+
+export const dynamic = "force-dynamic";
+
 const page = () => {
   return (
     <div>

@@ -16,10 +16,10 @@ const geistMono = Geist_Mono({
   variable: "--font-geist-mono",
   subsets: ["latin"],
 });
-
+// Find the right tutor in minutes
 export const metadata = {
-  title: "SunCart - your summer essentials store",
-  description: "SunCart is your one-stop destination for all your summer essentials.",
+  title: "MediQueue - Find best tutors",
+  description: "MediQueue is your one-stop destination for finding the best tutors.",
 };
 
 export default function RootLayout({ children }) {

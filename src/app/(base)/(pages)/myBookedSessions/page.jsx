@@ -10,6 +10,7 @@ import { FaCalendarCheck, FaSearch } from 'react-icons/fa';
 export const dynamic = "force-dynamic";
 
 
+
 const page =  () => {
 
 const [myBookedSessions, setMyBookedSessions] = useState([]);

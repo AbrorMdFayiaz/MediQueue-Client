@@ -36,6 +36,21 @@ const NavRightPortion = () => {
   const params = usePathname();
   console.log(params, "params nav");
   const searchParams = useSearchParams();
+
+
+  useEffect(() => {
+  if (searchParams.get("googleAuth") === "success") {
+    toast.success("Google Sign-In successful.", {
+      toastId: "google-auth-success",
+    });
+    const nextParams = new URLSearchParams(searchParams.toString());
+    nextParams.delete("googleAuth");
+    const query = nextParams.toString();
+    router.replace(query ? `${params}?${query}` : params);
+  }
+}, [searchParams, params, router]);
+
+
   const currentPath = `${params}${searchParams ? `?${searchParams.toString()}` : ""}`;
   return (
     <div className="flex gap-1 sm:gap-3 font-bold items-center">

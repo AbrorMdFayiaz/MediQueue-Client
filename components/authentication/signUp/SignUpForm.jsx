@@ -4,7 +4,6 @@ import { Button, Card, Form, Input, Label, TextField } from "@heroui/react";
 import Link from "next/link";
 import React from "react";
 import { useForm } from "react-hook-form";
-import { createAuthClient } from "better-auth/client";
 import { toast } from "react-toastify";
 import {  useRouter, useSearchParams } from "next/navigation";
 
@@ -65,22 +64,23 @@ const router = useRouter();
     }
     // google signin through better-auth
   };
+
+  
   const googleSignInHandler = async () => {
-    const authClient = createAuthClient();
-    const data = await authClient.signIn.social({
-      provider: "google",
-    });
-    // console.log(data, "google sign in data");
-    if (data.error) {
-      console.log(data.error.message, "google sign in error");
-      toast.error(data.error.message);
-    }
-    if (data.data) {
-      console.log(data.data, "google sign in data");
-      router.push(callbackUrl);
-      toast.success("Google Sign-Up successful.");
-    }
-  };
+  const redirectUrl = `${callbackUrl}${callbackUrl.includes("?") ? "&" : "?"}googleAuth=success`;
+
+  const { error } = await authClient.signIn.social({
+    provider: "google",
+    callbackURL: redirectUrl,
+  });
+
+  if (error) {
+    toast.error(error.message);
+  }
+};
+
+
+
   return (
     <div className="">
       <Card className="mx-auto max-w-md text-center">

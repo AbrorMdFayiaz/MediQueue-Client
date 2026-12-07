@@ -136,7 +136,8 @@ const page =  () => {
     Reset Search
   </button>
 </div>
-
+ 
+ 
 
           )
           :

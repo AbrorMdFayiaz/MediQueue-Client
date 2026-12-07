@@ -1,11 +1,12 @@
 <div align="center">
 
-#  MediQueue — Tutor Booking System
+# MediQueue — Tutor Booking System (Client)
 
 **A modern platform to discover tutors, book learning sessions, and manage schedules without conflicts.**
 
-[![Live Site](https://img.shields.io/badge/Live%20Site-Visit-2ea44f?style=for-the-badge)](https://your-live-site-url.com)
-[![Server Repo](https://img.shields.io/badge/Server%20Repo-GitHub-181717?style=for-the-badge&logo=github)](https://github.com/your-username/mediqueue-server)
+[![Live Site](https://img.shields.io/badge/Live%20Site-medi--queue--client--flax.vercel.app-f59e0b?style=for-the-badge&logo=vercel)](https://medi-queue-client-flax.vercel.app)
+[![Server API](https://img.shields.io/badge/Server%20API-medi--queue--server--woad.vercel.app-0f172a?style=for-the-badge&logo=vercel)](https://medi-queue-server-woad.vercel.app)
+[![Server Repo](https://img.shields.io/badge/Server%20Repo-GitHub-181717?style=for-the-badge&logo=github)](https://github.com/AbrorMdFayiaz/MediQueue-Server)
 
 </div>
 
@@ -13,21 +14,22 @@
 
 ## 📌 Overview
 
-MediQueue is a full-stack tutor booking web application. Students can register, browse tutors by subject and availability, and book online learning sessions. Each booking is tracked with a status, and slot limits and session dates are enforced automatically to prevent scheduling conflicts.
+MediQueue is a full-stack tutor discovery and session-booking web application. Students can register via email/password or Google OAuth, browse and filter tutors by keyword or session dates, and reserve seats with instant digital session tracking. Slot availability and session start dates are enforced automatically to prevent double-booking or scheduling clashes.
 
-**Live URL:** [https://your-live-site-url.com](https://your-live-site-url.com)
+- **Live Client:** [https://medi-queue-client-flax.vercel.app](https://medi-queue-client-flax.vercel.app)
+- **Live Server API:** [https://medi-queue-server-woad.vercel.app](https://medi-queue-server-woad.vercel.app)
 
 ---
 
 ## ✨ Key Features
 
-- 🔐 **Secure Authentication** — Email/password and Google login, protected by JWT on all private routes.
-- 🔎 **Search & Filter** — Case-insensitive tutor name search (`$regex`) and date-range filtering (`$gte`, `$lte`).
-- 📅 **Smart Booking Rules** — Blocks booking when no slots remain or the session has not started; slots decrease automatically after each booking.
-- 🛠️ **Full CRUD Management** — Add, update, and delete tutors; view and cancel your booked sessions through confirmation modals.
-- 🌗 **Dark / Light Theme** — One-click theme toggle across the entire application.
-- 📱 **Fully Responsive** — Optimized for mobile, tablet, and desktop.
-- 🔔 **Instant Feedback** — Toast notifications for every action, loading spinners, dynamic page titles, and a custom 404 page.
+- 🔐 **Secure Authentication** — Email/password and Google OAuth powered by Better Auth, issuing signed JWTs verified via JWKS on all protected backend routes.
+- 🔎 **Search & Date-Range Filtering** — Case-insensitive search across tutor name, subject, location, and institution/experience (`$regex`), paired with session start/end date filters.
+- 📅 **Smart Booking Rules** — Prevents duplicate bookings, blocks reservations when seats reach zero or before a tutor's `startDate`, and updates remaining slots automatically.
+- 🛠️ **Full CRUD Management** — Create, update, and delete tutor profiles under **My Tutors**, and view or cancel booked sessions with confirmation modals under **My Booked Sessions**.
+- 🌗 **Dark / Light Theme** — Instant one-click theme toggle across the entire interface.
+- 📱 **Fully Responsive** — Optimized layout across mobile, tablet, and desktop viewports.
+- 🔔 **Real-Time User Feedback** — Toast notifications for authentication, search validation, booking, and CRUD actions.
 
 ---
 
@@ -35,11 +37,12 @@ MediQueue is a full-stack tutor booking web application. Students can register, 
 
 | Layer | Technologies |
 | --- | --- |
-| **Frontend** | Next.js, React, Tailwind CSS, DaisyUI |
+| **Frontend** | Next.js (App Router), React, Tailwind CSS, HeroUI, DaisyUI |
+| **Forms & UX** | React Hook Form, React Toastify, React Icons |
 | **Backend** | Node.js, Express.js |
 | **Database** | MongoDB |
-| **Authentication** | Firebase Authentication, JSON Web Token (JWT) |
-| **Deployment** | Vercel |
+| **Authentication** | Better Auth (Email/Password, Google OAuth, JWT / JWKS) |
+| **Deployment** | GitHub → Vercel (Auto-Deploy) |
 
 ---
 
@@ -47,13 +50,13 @@ MediQueue is a full-stack tutor booking web application. Students can register, 
 
 | Route | Access | Description |
 | --- | --- | --- |
-| `/` | Public | Home with banner slider and featured tutors |
-| `/tutors` | Public | All tutors with search and filter |
-| `/login` · `/register` | Public | Authentication pages |
-| `/tutors/:id` | Private | Tutor details and session booking |
-| `/add-tutor` | Private | Create a new tutor |
-| `/my-tutors` | Private | Manage tutors you created |
-| `/my-bookings` | Private | View and cancel your booked sessions |
+| `/` | Public | Home page with hero slider, featured tutors, and live platform stats |
+| `/tutors` | Public | Browse all tutors with keyword search and start/end date filters |
+| `/signin` · `/signup` | Public | Email/password and Google OAuth authentication pages |
+| `/addTutor` | Private | Publish a new tutor profile |
+| `/myTutors` | Private | View, update, or delete tutor profiles you created |
+| `/myBookedSessions` | Private | View and cancel your booked tutoring sessions |
+| `/profile` | Private | View your authenticated user profile |
 
 ---
 
@@ -63,51 +66,63 @@ MediQueue is a full-stack tutor booking web application. Students can register, 
 
 - Node.js (v18 or later)
 - npm
-- A Firebase project and a running server instance
+- A MongoDB database and a running instance of [MediQueue-Server](https://github.com/AbrorMdFayiaz/MediQueue-Server)
 
-### Installation
+### Local Installation
 
 ```bash
 # 1. Clone the repository
-git clone https://github.com/your-username/mediqueue-client.git
+git clone [https://github.com/AbrorMdFayiaz/MediQueue-Client.git](https://github.com/AbrorMdFayiaz/MediQueue-Client.git)
 
 # 2. Move into the project directory
-cd mediqueue-client
+cd MediQueue-Client
 
 # 3. Install dependencies
 npm install
 
-# 4. Start the development server
+# 4. Configure environment variables (see below) and start the dev server
 npm run dev
 ```
 
 ### Environment Variables
 
-Create a `.env.local` file in the project root:
+Create a `.env.local` file in the project root (and add the same keys in **Vercel → Project Settings → Environment Variables**):
 
 ```env
-NEXT_PUBLIC_API_URL=your_server_url
-NEXT_PUBLIC_FIREBASE_API_KEY=your_api_key
-NEXT_PUBLIC_FIREBASE_AUTH_DOMAIN=your_auth_domain
-NEXT_PUBLIC_FIREBASE_PROJECT_ID=your_project_id
-NEXT_PUBLIC_FIREBASE_APP_ID=your_app_id
+SERVER_URL=http://localhost:4000
+MONGODB_URI=your_mongodb_connection_string
+BETTER_AUTH_SECRET=your_better_auth_secret
+BETTER_AUTH_URL=http://localhost:3000
+GOOGLE_CLIENT_ID=your_google_oauth_client_id
+GOOGLE_CLIENT_SECRET=your_google_oauth_client_secret
 ```
+
+For production on Vercel, set `SERVER_URL=https://medi-queue-server-woad.vercel.app` and `BETTER_AUTH_URL=https://medi-queue-client-flax.vercel.app`.
+
+---
+
+## ☁️ Deployment Workflow
+
+This repository is connected directly to **Vercel** via GitHub:
+
+1. Push commits to the `main` branch of `AbrorMdFayiaz/MediQueue-Client`.
+2. Vercel automatically builds the Next.js application and deploys updates to **[medi-queue-client-flax.vercel.app](https://medi-queue-client-flax.vercel.app)**.
 
 ---
 
 ## 📂 Repositories
 
-| Part | Link |
-| --- | --- |
-| Client | [mediqueue-client](https://github.com/your-username/mediqueue-client) |
-| Server | [mediqueue-server](https://github.com/your-username/mediqueue-server) |
+| Part | Repository | Live Deployment |
+| --- | --- | --- |
+| **Client** | [AbrorMdFayiaz/MediQueue-Client](https://github.com/AbrorMdFayiaz/MediQueue-Client) | [medi-queue-client-flax.vercel.app](https://medi-queue-client-flax.vercel.app) |
+| **Server** | [AbrorMdFayiaz/MediQueue-Server](https://github.com/AbrorMdFayiaz/MediQueue-Server) | [medi-queue-server-woad.vercel.app](https://medi-queue-server-woad.vercel.app) |
 
 ---
 
 ## 👤 Author
 
-**Abror**
-GitHub: [@your-username](https://github.com/your-username)
+**Abror Md Fayiaz**  
+GitHub: [@AbrorMdFayiaz](https://github.com/AbrorMdFayiaz)
 
 ---
 

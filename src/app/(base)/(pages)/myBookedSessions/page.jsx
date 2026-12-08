@@ -7,7 +7,7 @@ import Link from 'next/link';
 import { FaCalendarCheck, FaSearch } from 'react-icons/fa';
 
 
-export const dynamic = "force-dynamic";
+// export const dynamic = "force-dynamic";
 
 
 

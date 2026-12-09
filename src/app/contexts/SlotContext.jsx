@@ -1,6 +1,6 @@
 "use client";
 import React, { createContext, useContext, useState } from 'react'
-import { authClient } from '../lib/auth-client';
+import { tutorDetailsAction } from './tutorDetailsAction';
 
 
 const slotContext = createContext();
@@ -13,26 +13,15 @@ export const SlotProvider = ({ children }) => {
 
   const fetchSlots = async (tutorId) => {
 
-    // tokens
-    const { data: tokenData, error } = await authClient.token()
-    if (error) {
-      // handle error
-    }
-    if (tokenData) {
-      const jwtToken = tokenData.token
-      // Use this token for authenticated requests to external services
-    }
-
-    const res = await fetch(`http://localhost:4000/tutorDetails/${tutorId}`, {
-      headers: {
-        Authorization: `Bearer ${tokenData.token}`
+      try {
+        const data = await tutorDetailsAction(tutorId);
+        setActiveSlots(data.slot);
+      } catch (error) {
+        console.error("Error fetching slots:", error);
       }
-    });
-    const data = await res.json();
-    const slot = data.slot;
-    console.log(data, "data in action for fetch *slots*");
-    setActiveSlots(slot);
-  }
+    
+  };
+
   //         app.get('/tutorDetails/:id', async (req, res) => {
   //   const id = req.params.id;
   //   const query = { _id: new ObjectId(id) };

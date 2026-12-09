@@ -71,7 +71,7 @@ const ProfilePage = () => {
             <article className="flex sm:flex-row flex-col items-center gap-5">
               <div className="rounded-full border-6 border-orange-500 w-40 h-40 overflow-hidden shrink-0">
                 <Image
-                  className="rounded-full object-contain"
+                  className="w-full h-full object-cover"
                   src={user?.image}
                   width={400}
                   height={400}

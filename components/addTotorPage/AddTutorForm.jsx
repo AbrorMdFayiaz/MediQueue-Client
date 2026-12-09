@@ -27,50 +27,65 @@ const fieldBox =
 const { data: session } = authClient.useSession()
 // console.log(session,session?.user?.email, "session data in add tutor form page");
  
-    const {
-    register,
-    handleSubmit,
-    control,
-    reset,
-    formState: { errors },
+const {
+  register,
+  handleSubmit,
+  control,
+  reset,
+  formState: { errors, isSubmitting },
   } = useForm({
     defaultValues: { email: "" , password: "" , name: "" , photoUrl: "" , subject: "" , teachingMode: "" , fee: "" , slot: "" , location: "" , institutionAndExperience: "" , startDate: "", endDate: "", startTime: "", endTime: "", days: [] },
   })
-  const onSubmit = (data) => {
+const onSubmit = async (data) => {
+  try {
+    console.log("SUBMIT BUTTON CLICKED!");
+    console.log("Form data:", data);
+
     const newTutor = {
       name: data.name,
       email: data.email,
-      // password: data.password,
       photoUrl: data.photoUrl,
       subject: data.subject,
       teachingMode: data.teachingMode,
-      fee: data.fee,
-      slot: data.slot,
+      fee: Number(data.fee),
+      slot: Number(data.slot),
       location: data.location,
       institutionAndExperience: data.institutionAndExperience,
-      startDate: data.startDate.toString(),
-      endDate: data.endDate.toString(),
+      startDate: data.startDate,
+      endDate: data.endDate,
       startTime: data.startTime,
       endTime: data.endTime,
-      days: data.days,
+
+      // Ensure MongoDB receives an array
+      days: data.days instanceof Set
+        ? [...data.days]
+        : data.days,
+
       addedBy: session?.user?.email || "unknown",
-      slotContainer: [] ,
-    }
-    // console.log(data , "form data", newTutor , "new tutor data");
-
-
-    const submission = async () => {
-      const result = await addTutorAction(newTutor);
-      if (result.success) {
-        // console.log("Tutor added successfully:", result.message);
-        toast.success(result.message);
-      } else {
-        // console.error("Error adding tutor:", result.message);
-        toast.error(result.message);
-      }
+      slotContainer: [],
     };
-    submission();
+
+    console.log("Sending tutor data:", newTutor);
+
+    // Call your Next.js Server Action
+    const result = await addTutorAction(newTutor);
+
+    console.log("Server action response:", result);
+
+    if (!result.success) {
+      toast.error(result.message);
+      return;
+    }
+
+    toast.success(result.message);
+
+    reset();
+
+  } catch (error) {
+    console.error("Submit error:", error);
+    toast.error("Something went wrong. Please try again.");
   }
+};
 
 
   return (
@@ -471,9 +486,9 @@ render={({ field , fieldState }) => (
 
 
       <div className="flex gap-2 p-2 rounded-lg justify-end">
-        <Button type="submit" className="bg-warning text-white hover:bg-warning-focus" variant="primary">
+        <Button   isDisabled={isSubmitting} type="submit" className="bg-warning text-white hover:bg-warning-focus" variant="primary">
           <Check />
-          Submit
+            {isSubmitting ? "Submitting..." : "Submit"}
         </Button>
         <Button type="button" variant="secondary"
         onClick={() => reset()}>

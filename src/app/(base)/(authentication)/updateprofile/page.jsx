@@ -85,7 +85,7 @@ const page = () => {
                 href={"/profile"}
                 className="bg-base-200 h-full my-auto rounded-xl hover:bg-base-300"
               >
-                <div className="block my-auto py-1.5 px-4  h-full       rounded-xl bg-white border border-red-300 text-red-500 hover:bg-red-50 whitespace-nowrap border-2">Cancel</div>
+                <div className="block my-auto py-1.5 px-4  h-full rounded-xl bg-white border border-red-300 text-red-500 hover:bg-red-50 whitespace-nowrap border-2">Cancel</div>
               </Link>
             </section>
           </Card.Footer>

@@ -1,7 +1,9 @@
 "use client"
 import { useSlots } from '@/app/contexts/SlotContext';
-import { authClient } from '@/app/lib/auth-client';
-import React, { useState } from 'react'
+import React, { useEffect, useState } from 'react'
+import { bookingInfoAction } from './bookingInfoAction';
+
+
 
 const BookingStatus = ({ studentId ,tutorId }) => {
 
@@ -9,36 +11,29 @@ const BookingStatus = ({ studentId ,tutorId }) => {
 
     const [isBooked, setIsBooked] = useState(false);
 
-
+useEffect(  () => {
     const newBookingStatus = async () => {
-
-      // tokens 
-      const { data : tokenData  , error } = await authClient.token()
-      if (error) {
-        // handle error
-      }
-      if (tokenData) {
-        const jwtToken = tokenData.token
-        // Use this token for authenticated requests to external services
-      } 
-      
-    const bookingInfo = await fetch(`http://localhost:4000/bookingInfo/${tutorId}/${studentId}`, {
-      headers: {
-        Authorization: `Bearer ${tokenData.token}`
-      }
-    });
-    const data = await bookingInfo.json();
+try {
+    const bookingInfo = await bookingInfoAction(tutorId, studentId);
     // console.log(data.isBooked, "bookingInfo in card buttons component GG");
-    setIsBooked(data.isBooked);
+    setIsBooked(bookingInfo.isBooked);
+} catch (error) {
+    console.error("Error fetching booking information:", error);
 }
+    }
 newBookingStatus();
+
+},[studentId, tutorId]);
+
+
+
 
   return (
     <div className={`w-full rounded-xl border px-4 py-3 text-sm font-bold ${
   isBooked
     ? "bg-green-100 border-green-200 text-green-900"
     : "bg-amber-50 border-amber-200 text-amber-800"
-}`} disabled>
+}`} disabled >
         Booking Status: {isBooked ? "Booked" : "Not Booked"}
     </div>
   )

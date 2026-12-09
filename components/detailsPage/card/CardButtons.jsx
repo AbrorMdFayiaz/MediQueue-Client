@@ -4,6 +4,7 @@ import { toast } from 'react-toastify';
 import { sessionBookingAction, sessionCancellingAction } from './sessionActions';
 import { authClient } from '@/app/lib/auth-client';
 import { useSlots } from '@/app/contexts/SlotContext';
+import { bookingInfoAction } from './bookingInfoAction';
 
 const CardButtons = ({ studentId ,tutorId }) => {
 
@@ -35,33 +36,42 @@ console.log(session?.user?.email, "session data in card buttons component MM");
 
 const buttonHandler = async () => {
 
-const { data : tokenData  , error } = await authClient.token()
-// if (error) {
-//   // handle error
-// }
-// if (t) {
-//   const jwtToken = data.token
-//   // Use this token for authenticated requests to external services
-// }
+  // const { data : tokenData  , error } = await authClient.token()
+  // if (error) {
+  //   // handle error
+  // }
+  // if (t) {
+  //   const jwtToken = data.token
+  //   // Use this token for authenticated requests to external services
+  // }
 
-const token = tokenData?.token;
+  // const token = tokenData?.token;
 
 
-// const tutorDetails = await fetchTutorDetails();
-const bookingInfo = await fetch(`http://localhost:4000/bookingInfo/${tutorId}/${studentId}` , {
-  headers: {
-    Authorization: `Bearer ${token}`
-  }
-});
-const data = await bookingInfo.json();
-console.log(data.isBooked, "bookingInfo in card buttons component GG");
-setIsBooked(data.isBooked);
-console.log(data.isBooked, "isBooked in card buttons component GGkklll");
-fetchSlots(tutorId);
-setRefreshBookingStatus(true);
-return data.isBooked;
+  // const tutorDetails = await fetchTutorDetails();
+
+  // const bookingInfo = await fetch(`${process.env.NEXT_PUBLIC_SERVER_URL}/bookingInfo/${tutorId}/${studentId}` , {
+  //   headers: {
+  //     Authorization: `Bearer ${token}`
+  //   }
+  // });
+
+
+  // const bookingInfo = await fetch(`${process.env.NEXT_PUBLIC_SERVER_URL}/bookingInfo/${tutorId}/${studentId}` , {
+  //   headers: {
+  //     Authorization: `Bearer ${token}`
+  //   }
+  // });
+
+  const data = await bookingInfoAction(tutorId, studentId);
+
+  console.log(data.isBooked, "bookingInfo in card buttons component GG");
+  setIsBooked(data.isBooked);
+  console.log(data.isBooked, "isBooked in card buttons component GGkklll");
+  fetchSlots(tutorId);
+  setRefreshBookingStatus(true);
+  return data.isBooked;
 }
-
   return (
       <>
 

@@ -314,15 +314,15 @@ if (!(updatedTutor.fee >= 1) || !(updatedTutor.slot >= 1)) {
         </Select.Trigger>
         <Select.Popover>
           <ListBox>
-            <ListBox.Item id="chemistry" textValue="Chemistry">
+            <ListBox.Item id="Chemistry" textValue="Chemistry">
               Chemistry
               <ListBox.ItemIndicator />
             </ListBox.Item>
-            <ListBox.Item id="physics" textValue="Physics">
+            <ListBox.Item id="Physics" textValue="Physics">
               Physics
               <ListBox.ItemIndicator />
             </ListBox.Item>
-            <ListBox.Item id="math" textValue="Math">
+            <ListBox.Item id="Math" textValue="Math">
               Math
               <ListBox.ItemIndicator />
             </ListBox.Item>
@@ -341,17 +341,15 @@ if (!(updatedTutor.fee >= 1) || !(updatedTutor.slot >= 1)) {
         </Select.Trigger>
         <Select.Popover>
           <ListBox>
-            <ListBox.Item id="online" textValue="online">
+            <ListBox.Item id="Online" textValue="Online">
               Online
               <ListBox.ItemIndicator />
             </ListBox.Item>
-            <ListBox.Item id="offline" textValue="offline">
+            <ListBox.Item id="Offline" textValue="Offline">
               Offline
               <ListBox.ItemIndicator />
             </ListBox.Item>
-          </ListBox>
-          <ListBox>
-            <ListBox.Item id="both" textValue="both">
+            <ListBox.Item id="Both" textValue="Both">
               Both
               <ListBox.ItemIndicator />
             </ListBox.Item>

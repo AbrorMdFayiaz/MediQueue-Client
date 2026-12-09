@@ -16,6 +16,7 @@ export const tutorDetailsAction = async (tutorId) => {
     cache: "no-store"
   });
 
+  
   if (!res.ok) throw new Error("Failed to fetch tutor details");
 
   return res.json();

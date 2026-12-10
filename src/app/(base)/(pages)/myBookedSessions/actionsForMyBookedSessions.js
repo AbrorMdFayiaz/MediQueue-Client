@@ -20,12 +20,8 @@ export const getMyBookedSessions = async () => {
           Authorization: `Bearer ${token}`
         }
       })
-      .then(res => res.json())
-      .then(data => {
-        console.log(data, "my booked sessions data KKll");
-        return data;
-      });
+      const data = await myTutors.json();
     //   console.log(myTutors, "my tutors in my tutors page");
     
-      return { sessions: myTutors, studentName: session?.user?.name };
+      return { sessions: data , studentName: session?.user?.name };
 }

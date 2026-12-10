@@ -5,6 +5,7 @@ import { getMyBookedSessions } from './actionsForMyBookedSessions';
 import { deleteMyBookedSession } from './deleteBookedSession';
 import Link from 'next/link';
 import { FaCalendarCheck, FaSearch } from 'react-icons/fa';
+import { toast } from 'react-toastify';
 
 
 // export const dynamic = "force-dynamic";
@@ -32,6 +33,10 @@ useEffect(() => {
 const deleteHandler = async (tutorId) => {
   const data = await deleteMyBookedSession (tutorId);
   // geting the updated list of booked sessions after deletion for the student / user
+  if (!data.success) {
+    toast.error("Failed to delete the session. Please try again.");
+    return;
+  }
   const { sessions } = await getMyBookedSessions();
   setMyBookedSessions(sessions);
   toast.success("Session Deleted Successfully");

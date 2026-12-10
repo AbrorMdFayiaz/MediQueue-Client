@@ -17,15 +17,12 @@ export const deleteMyBookedSession = async (tutorId) => {
       });
           console.log(session,session?.user?.email, "session data in sever action for my tutors page");
         
-          const myTutors = fetch(`${process.env.SERVER_URL}/deleteMyBookedSession?tutorId=${tutorId}&studentId=${session?.user?.email}`, {
+          const myTutors = await fetch(`${process.env.SERVER_URL}/deleteMyBookedSession?tutorId=${tutorId}&studentId=${session?.user?.email}`, {
             method: 'DELETE',
             headers: {
               Authorization: `Bearer ${token}`
             }
           })
-          .then(res => res.json())
-          .then(data => {
-            console.log(data, "cancelled booked sessions data KKll");
-            return data;
-          });
+
+          return { success: myTutors.ok };
 }

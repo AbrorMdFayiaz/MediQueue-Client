@@ -1,7 +1,5 @@
 import { actionForFetch } from "@/app/(base)/(pages)/tutorDetails/[id]/actionForFetch";
 import Image from "next/image";
-import { FaArrowRight, FaStar } from "react-icons/fa";
-import { ToastContainer, toast } from "react-toastify";
 import CardButtons from "./CardButtons";
 import { auth } from "@/app/lib/auth";
 import { headers } from "next/headers";
@@ -166,7 +164,6 @@ function formatDays(days = []) {
           </section>
         </div>
       </article>
-      <ToastContainer />
     </div>
   );
 };

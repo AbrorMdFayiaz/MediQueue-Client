@@ -34,6 +34,7 @@ const deleteHandler = async (tutorId) => {
   // geting the updated list of booked sessions after deletion for the student / user
   const { sessions } = await getMyBookedSessions();
   setMyBookedSessions(sessions);
+  toast.success("Session Deleted Successfully");
 }
 
   return (

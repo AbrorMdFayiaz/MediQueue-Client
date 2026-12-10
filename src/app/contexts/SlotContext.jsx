@@ -7,7 +7,7 @@ const slotContext = createContext();
 export const SlotProvider = ({ children }) => {
 
   const [activeSlots, setActiveSlots] = useState("");
-  const [refreshBookingStatus, setRefreshBookingStatus] = useState(false);
+const [refreshBookingStatus, setRefreshBookingStatus] = useState(false);
 
 
 
@@ -30,7 +30,7 @@ export const SlotProvider = ({ children }) => {
   //   res.send(result);
   // });
   return (
-    <slotContext.Provider value={{ activeSlots, fetchSlots, setRefreshBookingStatus }}>
+    <slotContext.Provider value={{ activeSlots, fetchSlots, refreshBookingStatus, setRefreshBookingStatus }}>
       {children}
     </slotContext.Provider>
   )

@@ -7,7 +7,7 @@ import { bookingInfoAction } from './bookingInfoAction';
 
 const BookingStatus = ({ studentId ,tutorId }) => {
 
-    const {setRefreshBookingStatus } = useSlots();
+    const { refreshBookingStatus ,setRefreshBookingStatus } = useSlots();
 
     const [isBooked, setIsBooked] = useState(false);
 
@@ -21,9 +21,11 @@ try {
     console.error("Error fetching booking information:", error);
 }
     }
+
+
 newBookingStatus();
 
-},[studentId, tutorId]);
+},[studentId, tutorId , refreshBookingStatus]);
 
 
 

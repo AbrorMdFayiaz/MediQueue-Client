@@ -10,7 +10,7 @@ const CardButtons = ({ studentId ,tutorId }) => {
 
 const [isBooked, setIsBooked] = useState( "waiting" );
 
-const { activeSlots, fetchSlots , setRefreshBookingStatus } = useSlots();
+const { activeSlots, fetchSlots, setRefreshBookingStatus } = useSlots();
 
 useEffect(  () => {
 
@@ -68,8 +68,7 @@ const buttonHandler = async () => {
   console.log(data.isBooked, "bookingInfo in card buttons component GG");
   setIsBooked(data.isBooked);
   console.log(data.isBooked, "isBooked in card buttons component GGkklll");
-  fetchSlots(tutorId);
-  setRefreshBookingStatus(true);
+  await fetchSlots(tutorId);
   return data.isBooked;
 }
   return (
@@ -101,6 +100,7 @@ const buttonHandler = async () => {
         if (response.message == 'Booking successful') {
           toast.success("Session Booked Successfully");
           await buttonHandler();
+            setRefreshBookingStatus(prev => !prev);
         } else {
           toast.error("Failed to book session"); 
         }
@@ -120,6 +120,7 @@ const buttonHandler = async () => {
                if (response.message == "Session cancelled successfully") {
                 toast.success("Session Cancelled Successfully");
                 await buttonHandler();
+                  setRefreshBookingStatus(prev => !prev);
                } else {
                 toast.error("Failed to cancel session"); 
               }

@@ -6,7 +6,6 @@ import { toast } from 'react-toastify'
 import { FaRedo, FaSearchMinus } from 'react-icons/fa'
 
 
-
 const page =  () => {
 
 
@@ -63,8 +62,6 @@ const page =  () => {
       // console.error("Error fetching tutors:", error);
       toast.error("Failed to fetch tutors. Please try again.");
     }
-
-
 
   }
   
@@ -138,9 +135,6 @@ const page =  () => {
     Reset Search
   </button>
 </div>
- 
-
-
 
           )
           :

@@ -1,4 +1,5 @@
 import { betterAuth } from "better-auth";
+// import { deliverVerificationEmail } from "./email";
 import { mongodbAdapter } from "better-auth/adapters/mongodb";
 import { MongoClient } from "mongodb";
 // import { betterAuth } from "better-auth"
@@ -12,8 +13,35 @@ const db = client.db("mediQueue");
 export const auth = betterAuth({
       emailAndPassword: { 
     enabled: true,
-    autoSignIn: false,
+    autoSignIn: true,
+    requireEmailVerification: true,
+    
   }, 
+  emailVerification: {
+
+    // Automatically send verification email after signup
+    sendOnSignUp: true,
+
+    // Automatically sign in after successful verification
+    autoSignInAfterVerification: true,
+
+    // Send verification email again when an unverified
+    // user attempts to sign in
+    sendOnSignIn: true,
+
+    expirationTime: 60 * 2 , // 24 hours
+
+    // Your email delivery function
+    sendVerificationEmail: async ({ user, url }) => {
+
+        await deliverVerificationEmail({
+            to: user.email,
+            url,
+        });
+
+    },
+
+},
   baseURL: process.env.BETTER_AUTH_URL, 
   socialProviders: { 
     google: { 
@@ -53,7 +81,7 @@ export const auth = betterAuth({
 
 //   emailAndPassword: {
 //     enabled: true,
-//     autoSignIn: false,
+//     autoSignIn: true,
 //   },
 
 //   baseURL: process.env.BETTER_AUTH_URL,
